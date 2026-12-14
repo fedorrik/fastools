@@ -27,7 +27,7 @@ if infa[-3:] == '.gz':
             seq = sub('-', '', str(record.seq))
             n_hits = 0
             for kmer in kmer_list:
-                n_hits += len(findall(kmer, seq.upper()))
+                n_hits += len(findall(f"(?={kmer})", seq.upper()))
             print(record.id, n_hits, sep='\t')
             total_hits += n_hits          
 
@@ -36,7 +36,7 @@ else:
         seq = sub('-', '', str(record.seq))
         n_hits = 0
         for kmer in kmer_list:
-            n_hits += len(findall(kmer, seq.upper()))
+            n_hits += len(findall(f"(?={kmer})", seq.upper()))
         print(record.id, n_hits, sep='\t')
         total_hits += n_hits
 
